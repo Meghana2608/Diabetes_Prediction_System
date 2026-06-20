@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlucoInsight — AI-Powered Diabetes Risk Assessment</title>
+  <meta name="description" content="Get a personalized diabetes risk assessment using AI. Analyze your health metrics and receive actionable recommendations." />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <span class="logo-icon">&#9829;</span>
+        <span>GlucoInsight</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#types">Types</a></li>
+        <li><a href="#predict">Predict</a></li>
+        <li><a href="#precautions">Precautions</a></li>
+        <li><a href="#tips">Tips</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode">
+          <span class="toggle-sun">&#9728;&#65039;</span>
+          <span class="toggle-moon">&#127769;</span>
+        </button>
+        <button class="nav-cta" onclick="document.getElementById('predict').scrollIntoView({behavior:'smooth'})">Get Started</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="badge">&#9889; AI-Powered Health Assessment</span>
+        <h1>Understand Your <span class="text-accent">Diabetes Risk</span> with Precision</h1>
+        <p class="hero-desc">Our intelligent prediction system analyzes your health metrics to deliver a personalized diabetes risk score, along with expert-backed guidance to help you take control of your well-being.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="document.getElementById('predict').scrollIntoView({behavior:'smooth'})">Check Your Risk</button>
+          <a href="#features" class="btn btn-outline">Learn More</a>
+        </div>
+        <div class="hero-stats" id="heroStats">
+          <div class="stat"><strong data-target="98.5" data-suffix="%" data-decimal="1">0%</strong><span>Accuracy</span></div>
+          <div class="stat"><strong data-target="50000" data-suffix="+" data-format="k">0+</strong><span>Users Tested</span></div>
+          <div class="stat"><strong data-target="100" data-suffix="%">0%</strong><span>Free Forever</span></div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-image-glow"></div>
+        <img src="/static/images/dia.png" alt="AI health monitoring body scan illustration" />
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section features-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2>Why Choose <span class="text-accent">GlucoInsight</span></h2>
+        <p>Cutting-edge technology meets medical expertise to bring you the most reliable diabetes risk prediction available online.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">&#128200;</div>
+          <h3>Advanced AI Analysis</h3>
+          <p>Machine learning models trained on extensive clinical datasets to deliver highly accurate risk predictions.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128337;</div>
+          <h3>Instant Results</h3>
+          <p>Get your personalized diabetes risk assessment in under 30 seconds — no waiting, no appointments.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128274;</div>
+          <h3>100% Private & Secure</h3>
+          <p>Your health data is never stored or shared. All analysis runs locally in your browser for maximum privacy.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#127973;</div>
+          <h3>Evidence-Based Insights</h3>
+          <p>Recommendations grounded in the latest endocrinology research and WHO guidelines.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128221;</div>
+          <h3>PDF Report Upload</h3>
+          <p>Upload your existing medical reports and let our system extract key health metrics automatically.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#127891;</div>
+          <h3>Educational Resources</h3>
+          <p>Learn about different diabetes types, prevention strategies, and lifestyle modifications from trusted sources.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIABETES TYPES -->
+  <section class="section types-section" id="types">
+    <div class="container">
+      <div class="section-header">
+        <h2>Understanding <span class="text-accent">Diabetes Types</span></h2>
+        <p>Each type of diabetes has unique characteristics, causes, and management approaches. Knowledge is the first step to prevention.</p>
+      </div>
+      <div class="types-grid">
+        <div class="type-card type-1">
+          <div class="type-badge">Type 1</div>
+          <h3>Type 1 Diabetes</h3>
+          <p>An autoimmune condition where the body attacks insulin-producing beta cells in the pancreas. Usually diagnosed in children and young adults.</p>
+          <h4>Common Signs</h4>
+          <ul>
+            <li>Frequent urination</li>
+            <li>Extreme thirst & hunger</li>
+            <li>Unexplained weight loss</li>
+            <li>Fatigue & blurred vision</li>
+          </ul>
+        </div>
+        <div class="type-card type-2">
+          <div class="type-badge">Type 2</div>
+          <h3>Type 2 Diabetes</h3>
+          <p>The most common form — the body becomes resistant to insulin or doesn't produce enough. Strongly linked to lifestyle factors and genetics.</p>
+          <h4>Common Signs</h4>
+          <ul>
+            <li>Slow-healing sores</li>
+            <li>Frequent infections</li>
+            <li>Tingling in hands/feet</li>
+            <li>Darkened skin patches</li>
+          </ul>
+        </div>
+        <div class="type-card type-g">
+          <div class="type-badge">Gestational</div>
+          <h3>Gestational Diabetes</h3>
+          <p>Develops during pregnancy when hormonal changes impair insulin function. Usually resolves after delivery but increases future risk.</p>
+          <h4>Common Signs</h4>
+          <ul>
+            <li>Usually asymptomatic</li>
+            <li>Excessive thirst</li>
+            <li>Frequent urination</li>
+            <li>Detected via screening</li>
+          </ul>
+        </div>
+        <div class="type-card type-pre">
+          <div class="type-badge">Prediabetes</div>
+          <h3>Prediabetes</h3>
+          <p>Blood sugar levels are elevated but not high enough for a Type 2 diagnosis. A critical window for lifestyle intervention and reversal.</p>
+          <h4>Common Signs</h4>
+          <ul>
+            <li>Often no symptoms</li>
+            <li>Increased waist circumference</li>
+            <li>Fatigue after meals</li>
+            <li>Skin tags</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREDICTION FORM -->
+  <section class="section predict-section" id="predict">
+    <div class="container">
+      <div class="section-header">
+        <h2>Check Your <span class="text-accent">Diabetes Risk</span></h2>
+        <p>Enter your health metrics below for a personalized AI-driven risk assessment. All data stays in your browser.</p>
+      </div>
+      <div class="predict-wrapper">
+        <form class="predict-form" id="predictForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="pregnancies">Pregnancies</label>
+              <input type="number" id="pregnancies" placeholder="e.g. 2" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="glucose">Glucose Level <span class="unit">mg/dL</span></label>
+              <input type="number" id="glucose" placeholder="e.g. 120" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="bloodPressure">Blood Pressure <span class="unit">mmHg</span></label>
+              <input type="number" id="bloodPressure" placeholder="e.g. 80" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="skinThickness">Skin Thickness <span class="unit">mm</span></label>
+              <input type="number" id="skinThickness" placeholder="e.g. 20" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="insulin">Insulin Level <span class="unit">μU/mL</span></label>
+              <input type="number" id="insulin" placeholder="e.g. 80" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="bmi">BMI <span class="unit">kg/m²</span></label>
+              <input type="number" id="bmi" placeholder="e.g. 25.5" step="0.1" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="dpf">Diabetes Pedigree Function</label>
+              <input type="number" id="dpf" placeholder="e.g. 0.5" step="0.01" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="age">Age <span class="unit">years</span></label>
+              <input type="number" id="age" placeholder="e.g. 35" min="1" />
+            </div>
+          </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+            <span id="btnText">Analyze My Risk</span>
+          </button>
+
+          <div class="analysis-overlay" id="analysisOverlay" style="display:none;">
+            <div class="analysis-content">
+              <div class="dna-helix">
+                <div class="helix-strand strand-1"></div>
+                <div class="helix-strand strand-2"></div>
+              </div>
+              <div class="scan-ring"></div>
+              <div class="heartbeat-line">
+                <svg viewBox="0 0 200 60" preserveAspectRatio="none">
+                  <polyline class="heartbeat-path" points="0,30 30,30 40,30 50,10 60,50 70,30 80,30 100,30 110,30 120,10 130,50 140,30 150,30 200,30" />
+                </svg>
+              </div>
+              <p class="analysis-text" id="analysisText">Initializing AI Model...</p>
+              <div class="analysis-progress">
+                <div class="analysis-progress-bar" id="analysisProgressBar"></div>
+              </div>
+            </div>
+          </div>
+        </form>
+
+       <div class="results-panel" id="resultsPanel" style="display:none;">
+
+  <!-- RESULT HEADER -->
+  <div class="result-header" id="resultHeader">
+    <div class="result-icon" id="resultIcon"></div>
+
+    <div>
+      <div class="result-label" id="resultLabel"></div>
+      <div class="result-score" id="resultScore"></div>
+    </div>
+
+    <button id="downloadReport" class="download-btn">
+      Download Medical Report
+    </button>
+  </div>
+
+  <!-- RISK BAR -->
+  <div class="risk-bar-container">
+    <div class="risk-bar" id="riskBar"></div>
+  </div>
+
+  <!-- LABELS -->
+  <div class="risk-labels">
+    <span>Low Risk</span>
+    <span>Moderate</span>
+    <span>High Risk</span>
+  </div>
+
+  <!-- FACTORS -->
+  <h4>Key Risk Factors</h4>
+  <ul id="findingsList" class="findings-list"></ul>
+
+  <!-- ✅ DOCTOR / RECOMMENDATION SECTION -->
+  <div id="doctorSection"></div>
+
+</div>
+
+</div>
+</div>
+  </section>
+
+  <!-- PRECAUTIONS -->
+  <section class="section precautions-section" id="precautions">
+    <div class="container">
+      <div class="section-header">
+        <h2>Precautions & <span class="text-accent">Early Identification</span></h2>
+        <p>Prevention is the best medicine. Follow these expert-backed steps to lower your diabetes risk.</p>
+      </div>
+      <div class="precautions-grid">
+        <div class="precaution-card"><div class="precaution-num">01</div><h3>Regular Blood Sugar Monitoring</h3><p>Test your fasting glucose and HbA1c levels at least once a year, or as recommended by your doctor.</p></div>
+        <div class="precaution-card"><div class="precaution-num">02</div><h3>Mindful Eating Habits</h3><p>Choose low-glycemic foods, reduce refined carbs and sugary drinks, and eat at consistent intervals.</p></div>
+        <div class="precaution-card"><div class="precaution-num">03</div><h3>Stay Physically Active</h3><p>30 minutes of moderate activity daily — walking, cycling, or swimming — can drastically lower risk.</p></div>
+        <div class="precaution-card"><div class="precaution-num">04</div><h3>Annual Eye & Foot Exams</h3><p>Diabetes can affect vision and nerve endings. Regular screenings catch complications early.</p></div>
+        <div class="precaution-card"><div class="precaution-num">05</div><h3>Monitor Blood Pressure</h3><p>High BP compounds diabetes risk. Keep it in check with diet, exercise, and medication if needed.</p></div>
+        <div class="precaution-card"><div class="precaution-num">06</div><h3>Know Your Family History</h3><p>A family history of diabetes increases your risk. Share this information with your healthcare provider.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEALTH TIPS -->
+  <section class="section tips-section" id="tips">
+    <div class="container">
+      <div class="section-header">
+        <h2>Daily <span class="text-accent">Health Tips</span></h2>
+        <p>Small daily habits that create big long-term impact on your metabolic health.</p>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card"><div class="tip-icon" style="background: rgba(16,185,129,0.12); color: #10b981;">&#127813;</div><h3>Eat More Fiber</h3><p>High-fiber foods slow sugar absorption, improving blood sugar control. Aim for 25-30g of fiber daily from whole grains, vegetables, and legumes.</p></div>
+        <div class="tip-card"><div class="tip-icon" style="background: rgba(59,130,246,0.12); color: #3b82f6;">&#128167;</div><h3>Stay Hydrated</h3><p>Water helps kidneys flush excess sugar. Drink at least 8 glasses daily. Replace sugary beverages with water, herbal tea, or infused water.</p></div>
+        <div class="tip-card"><div class="tip-icon" style="background: rgba(168,85,247,0.12); color: #a855f7;">&#128564;</div><h3>Prioritize Sleep</h3><p>Poor sleep disrupts insulin sensitivity and increases cortisol. Aim for 7-9 hours of quality sleep in a cool, dark room every night.</p></div>
+        <div class="tip-card"><div class="tip-icon" style="background: rgba(245,158,11,0.12); color: #f59e0b;">&#129495;</div><h3>Move Every Hour</h3><p>Prolonged sitting spikes blood sugar. Stand, stretch, or walk for 2-3 minutes every hour to keep glucose levels stable throughout the day.</p></div>
+        <div class="tip-card"><div class="tip-icon" style="background: rgba(239,68,68,0.12); color: #ef4444;">&#128546;</div><h3>Manage Stress</h3><p>Chronic stress elevates cortisol and blood sugar. Practice mindfulness, deep breathing, or yoga for 10 minutes daily to keep stress in check.</p></div>
+        <div class="tip-card"><div class="tip-icon" style="background: rgba(6,182,212,0.12); color: #06b6d4;">&#9878;</div><h3>Maintain Healthy Weight</h3><p>Even a 5-7% weight reduction can cut Type 2 diabetes risk by over 50%. Focus on sustainable habits rather than crash diets.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <a href="#" class="logo"><span class="logo-icon">&#9829;</span><span>GlucoInsight</span></a>
+        <p>AI-powered diabetes risk assessment for everyone. Free, private, and evidence-based.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#types">Types</a>
+        <a href="#predict">Predict</a>
+        <a href="#precautions">Precautions</a>
+        <a href="#tips">Tips</a>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 GlucoInsight</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
